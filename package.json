@@ -1,0 +1,37 @@
+{
+  "name": "aurix",
+  "version": "0.1.9",
+  "description": "Local-first desktop assistant for Windows",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "start": "npm run compile && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run compile && node scripts/package.mjs",
+    "format": "prettier --write app ui tests scripts"
+  },
+  "author": "AURIX contributors",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron/fuses": "2.1.3",
+    "@electron/get": "5.1.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "jose": "6.3.1",
+    "lucide-react": "1.94.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resedit": "3.1.1",
+    "unzipper": "0.12.5",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "duplexer2": "0.1.4"
+  }
+}

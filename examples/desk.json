@@ -1,0 +1,1 @@
+{"id":"desk.units","name":"Desk measurements","api":1,"version":"1.0.0","permissions":["local"],"commands":[{"phrase":"desk width","command":"convert 160 cm to in"},{"phrase":"monitor diagonal","command":"convert 27 in to cm"}]}
