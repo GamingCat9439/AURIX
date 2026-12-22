@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 Name "AURIX"
-OutFile "../release/AURIX-Setup-0.1.9-x64.exe"
+OutFile "${AURIX_SETUP}"
 InstallDir "$LOCALAPPDATA\Programs\AURIX"
 RequestExecutionLevel user
 SetCompressor /SOLID zlib
@@ -10,8 +10,8 @@ VIAddVersionKey "ProductName" "AURIX"
 VIAddVersionKey "FileDescription" "AURIX personal assistant setup"
 VIAddVersionKey "FileVersion" "0.1.9"
 VIAddVersionKey "LegalCopyright" "Copyright 2026 AURIX contributors"
-!define MUI_ICON "../assets/icon.ico"
-!define MUI_UNICON "../assets/icon.ico"
+!define MUI_ICON "${AURIX_ICON}"
+!define MUI_UNICON "${AURIX_ICON}"
 !define MUI_WELCOMEPAGE_TEXT "Install AURIX for your Windows account. Close any running copy before continuing.$\r$\n$\r$\nWindows x64 and .NET Framework 4.8 are required. No AI account is needed."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -23,7 +23,7 @@ VIAddVersionKey "LegalCopyright" "Copyright 2026 AURIX contributors"
 !define Key "Software\Microsoft\Windows\CurrentVersion\Uninstall\AURIX"
 Section
  SetOutPath "$INSTDIR"
- File /r "..\release\windows\*"
+ File /r "${AURIX_PAYLOAD}"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  CreateShortcut "$SMPROGRAMS\AURIX.lnk" "$INSTDIR\AURIX.exe"
  WriteRegStr HKCU "${Key}" "DisplayName" "AURIX"
@@ -35,7 +35,7 @@ Section "Uninstall"
  Delete "$SMPROGRAMS\AURIX.lnk"
  DeleteRegKey HKCU "${Key}"
  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "org.aurix.desktop"
- !include "../release/unfiles.nsh"
+ !include "${AURIX_UNFILES}"
  Delete "$INSTDIR\Uninstall.exe"
  RMDir "$INSTDIR"
 SectionEnd

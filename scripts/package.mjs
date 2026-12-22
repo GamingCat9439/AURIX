@@ -125,4 +125,15 @@ const makensis =
     "C:/Program Files/NSIS/makensis.exe",
   ].find((p) => fs.existsSync(p)) ||
   "makensis";
-execFileSync(makensis, ["scripts/installer.nsi"], { stdio: "inherit" });
+const define = process.platform === "win32" ? "/D" : "-D";
+execFileSync(
+  makensis,
+  [
+    `${define}AURIX_SETUP=${path.resolve("release", `AURIX-Setup-${pkg.version}-x64.exe`)}`,
+    `${define}AURIX_ICON=${path.resolve("assets", "icon.ico")}`,
+    `${define}AURIX_PAYLOAD=${path.resolve(root, "*")}`,
+    `${define}AURIX_UNFILES=${path.resolve("release", "unfiles.nsh")}`,
+    path.resolve("scripts", "installer.nsi"),
+  ],
+  { stdio: "inherit" },
+);
