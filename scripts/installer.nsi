@@ -23,7 +23,7 @@ VIAddVersionKey "LegalCopyright" "Copyright 2026 AURIX contributors"
 !define Key "Software\Microsoft\Windows\CurrentVersion\Uninstall\AURIX"
 Section
  SetOutPath "$INSTDIR"
- File /r "../release/windows/*"
+ File /r "..\release\windows\*"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  CreateShortcut "$SMPROGRAMS\AURIX.lnk" "$INSTDIR\AURIX.exe"
  WriteRegStr HKCU "${Key}" "DisplayName" "AURIX"
