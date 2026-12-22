@@ -69,13 +69,13 @@ if (csc) {
     csc,
     [
       "-target:exe",
-      "-out:dist/Bridge.exe",
+      "-out:" + path.resolve("dist", "Bridge.exe"),
       "-r:System.Drawing.dll",
       "-r:System.Windows.Forms.dll",
       "-r:System.Web.Extensions.dll",
       "-r:" + speech,
-      "native/Bridge.cs",
-      "native/Control.cs",
+      path.resolve("native", "Bridge.cs"),
+      path.resolve("native", "Control.cs")
     ],
     { stdio: "inherit" },
   );
